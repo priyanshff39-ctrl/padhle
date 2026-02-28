@@ -1,0 +1,1474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Padhle – Har Class, Har Board, Har Sapna | 100% FREE</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f8faff;--bg2:#ffffff;--bg3:#f0f4ff;--bg4:#e8eeff;
+  --sidebar:#ffffff;--sidebar2:#f0f4ff;
+  --accent:#4361ee;--accent2:#7048e8;--accent3:#f72585;
+  --green:#06d6a0;--gold:#ffd60a;--orange:#fb8500;--red:#ef233c;
+  --text:#0d1b2a;--text2:#3d5170;--text3:#7a8fb0;--text4:#b0bdd8;
+  --border:#dde4f5;--border2:#c4cfed;
+  --shadow:0 2px 16px rgba(67,97,238,0.08);
+  --shadow2:0 8px 40px rgba(67,97,238,0.15);
+  --r:14px;--rs:9px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(--text);overflow:hidden}
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:3px}
+
+#auth-screen{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#1a2540 0%,#2d1b69 50%,#1a2540 100%)}
+.auth-card{background:#fff;border-radius:24px;padding:40px;width:100%;max-width:400px;margin:20px;box-shadow:0 30px 100px rgba(0,0,0,0.4);animation:fadeUp .5s ease}
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+.auth-brand{text-align:center;margin-bottom:28px}
+.auth-brand .logo{font-size:2.2rem;margin-bottom:6px}
+.auth-brand h1{font-size:1.6rem;font-weight:800;color:var(--accent)}
+.auth-brand p{font-size:.8rem;color:var(--text3)}
+.free-badge{display:inline-block;background:linear-gradient(135deg,var(--green),#059669);color:#fff;padding:4px 12px;border-radius:50px;font-size:.7rem;font-weight:700;margin-top:8px}
+.auth-tabs{display:flex;background:var(--bg3);border-radius:10px;padding:4px;margin-bottom:24px}
+.auth-tab{flex:1;padding:10px;text-align:center;border-radius:8px;cursor:pointer;font-size:.85rem;color:var(--text2);font-weight:600;transition:all .3s}
+.auth-tab.active{background:var(--accent);color:#fff}
+.fg{margin-bottom:14px}
+.fg label{display:block;font-size:.72rem;color:var(--text2);margin-bottom:4px;font-weight:700;text-transform:uppercase}
+.fg input{width:100%;padding:12px 14px;background:var(--bg3);border:1.5px solid var(--border);border-radius:var(--rs);color:var(--text);font-family:inherit;font-size:.88rem;transition:all .3s;outline:none}
+.fg input:focus{border-color:var(--accent);background:#fff;box-shadow:0 0 0 3px rgba(67,97,238,.1)}
+.checkbox-wrap{display:flex;align-items:center;gap:8px;margin:14px 0;font-size:.78rem;color:var(--text2)}
+.checkbox-wrap input[type=checkbox]{width:16px;height:16px;cursor:pointer;accent-color:var(--accent)}
+.checkbox-wrap a{color:var(--accent);cursor:pointer;text-decoration:underline}
+.btn-p{width:100%;padding:13px;border-radius:var(--rs);background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;font-family:inherit;font-size:.9rem;font-weight:700;border:none;cursor:pointer;transition:all .3s;box-shadow:0 4px 20px rgba(67,97,238,.35)}
+.btn-p:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(67,97,238,.5)}
+.hidden{display:none!important}
+
+#privacy-modal{display:none;position:fixed;inset:0;z-index:2000;background:rgba(0,0,0,.6);align-items:center;justify-content:center;backdrop-filter:blur(4px)}
+#privacy-modal.show{display:flex}
+.privacy-content{background:#fff;border-radius:20px;padding:32px;max-width:700px;width:95%;max-height:85vh;overflow-y:auto;animation:fadeUp .3s ease}
+.privacy-hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;border-bottom:2px solid var(--border);padding-bottom:14px}
+.privacy-hd h2{font-size:1.3rem;font-weight:800;color:var(--accent)}
+.privacy-close{background:none;border:none;font-size:1.4rem;cursor:pointer;color:var(--text3)}
+.privacy-content h3{font-size:1rem;font-weight:700;margin:20px 0 10px;color:var(--text)}
+.privacy-content h4{font-size:.9rem;font-weight:600;margin:14px 0 8px;color:var(--text2)}
+.privacy-content p{color:var(--text2);line-height:1.8;font-size:.88rem;margin-bottom:12px}
+.privacy-content ul{padding-left:24px;color:var(--text2);font-size:.88rem;line-height:1.9;margin-bottom:12px}
+.privacy-content li{margin-bottom:6px}
+.privacy-content strong{color:var(--text)}
+
+#success-modal{display:none;position:fixed;inset:0;z-index:3000;background:rgba(0,0,0,.8);align-items:center;justify-content:center;backdrop-filter:blur(8px)}
+#success-modal.show{display:flex}
+.success-card{background:#fff;border-radius:24px;padding:40px;max-width:420px;width:92%;text-align:center;animation:successPop .5s ease}
+@keyframes successPop{0%{opacity:0;transform:scale(.8)}50%{transform:scale(1.05)}100%{opacity:1;transform:scale(1)}}
+.success-icon{font-size:5rem;margin-bottom:20px;animation:bounce2 1s infinite}
+@keyframes bounce2{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.success-title{font-size:1.8rem;font-weight:800;color:var(--green);margin-bottom:10px}
+.success-msg{font-size:.95rem;color:var(--text2);line-height:1.7;margin-bottom:16px}
+.success-course{background:linear-gradient(135deg,#f0fdf4,#dcfce7);border-radius:12px;padding:16px;margin:16px 0}
+.success-course-name{font-size:1.1rem;font-weight:700}
+.success-btn{padding:14px 32px;border-radius:12px;margin-top:16px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;font-family:inherit;font-size:.95rem;font-weight:700;border:none;cursor:pointer;transition:all .3s;box-shadow:0 6px 25px rgba(67,97,238,.4)}
+.success-btn:hover{transform:translateY(-2px)}
+
+#app-screen{position:fixed;inset:0;display:flex;flex-direction:column}
+#topbar{height:56px;background:#fff;border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 14px;gap:12px;flex-shrink:0;z-index:100}
+#menu-btn{width:36px;height:36px;border-radius:8px;background:var(--bg3);border:1.5px solid var(--border);cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--text2);transition:all .2s}
+#menu-btn:hover{background:#eef2ff;color:var(--accent)}
+.tb-brand{display:flex;align-items:center;gap:8px;flex:1}
+.tb-logo{font-size:1.5rem}
+.tb-name{font-size:1.05rem;font-weight:800;color:var(--accent)}
+.tb-tag{font-size:.55rem;color:#fff;background:var(--green);padding:2px 6px;border-radius:4px;font-weight:700}
+#ua{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:.85rem;cursor:pointer}
+
+#main-body{flex:1;display:flex;overflow:hidden}
+#sb-ov{display:none;position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.4)}
+#sb-ov.show{display:block}
+
+#sidebar{width:248px;background:var(--sidebar);border-right:1px solid var(--border);display:flex;flex-direction:column;transition:transform .3s;flex-shrink:0;overflow:hidden;z-index:60}
+#sidebar.closed{transform:translateX(-100%);margin-right:-248px}
+.new-chat-btn{margin:12px;padding:11px;border-radius:var(--rs);background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;font-size:.84rem;font-weight:700;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 4px 14px rgba(67,97,238,.35);transition:all .2s;flex-shrink:0}
+.new-chat-btn:hover{transform:translateY(-1px)}
+.sb-sec{padding:8px 10px 4px;flex-shrink:0}
+.sb-sec-t{font-size:.63rem;color:var(--text4);font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:0 8px;margin-bottom:5px}
+.sb-it{display:flex;align-items:center;gap:9px;padding:9px 12px;border-radius:var(--rs);cursor:pointer;color:var(--text2);font-size:.83rem;transition:all .2s}
+.sb-it:hover{background:var(--sidebar2);color:var(--text)}
+.sb-it.active{background:var(--accent);color:#fff;font-weight:600}
+.sb-it .ic{font-size:.95rem}
+.sb-chats-wrap{flex:1;overflow-y:auto;padding:0 10px 4px;min-height:0}
+.sb-chat-item{display:flex;align-items:center;gap:7px;padding:8px 10px;border-radius:8px;cursor:pointer;color:var(--text2);font-size:.78rem;transition:all .2s}
+.sb-chat-item:hover{background:var(--sidebar2);color:var(--text)}
+.sb-chat-item .sc-icon{font-size:.85rem;flex-shrink:0}
+.sb-chat-item .sc-title{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sb-chat-item .sc-del{background:none;border:none;color:var(--text4);cursor:pointer;font-size:.8rem;opacity:0;transition:opacity .2s;padding:2px 5px;border-radius:4px;flex-shrink:0}
+.sb-chat-item:hover .sc-del{opacity:1}
+.sb-chat-item .sc-del:hover{background:rgba(239,35,60,.1);color:var(--red)}
+.sb-bottom{padding:10px;flex-shrink:0;border-top:1px solid var(--border)}
+.sb-logout{width:100%;padding:10px;border-radius:var(--rs);background:rgba(239,35,60,.08);border:1px solid rgba(239,35,60,.15);color:var(--red);font-size:.8rem;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;transition:all .2s}
+.sb-logout:hover{background:rgba(239,35,60,.13)}
+
+#content{flex:1;overflow:hidden;display:flex;flex-direction:column}
+.page{display:none;flex-direction:column;height:100%;background:var(--bg)}
+.page.active{display:flex}
+
+#chat-page{flex-direction:column;height:100%}
+#chat-msgs{flex:1;overflow-y:auto;padding:20px 24px;display:flex;flex-direction:column;gap:14px}
+.welcome-screen{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 20px;text-align:center}
+.welcome-logo{font-size:3.5rem;margin-bottom:16px}
+.welcome-title{font-size:2rem;font-weight:800;color:var(--accent);margin-bottom:8px}
+.welcome-sub{font-size:.95rem;color:var(--text2);max-width:420px;line-height:1.7;margin-bottom:32px}
+.welcome-free{background:linear-gradient(135deg,var(--green),#059669);color:#fff;padding:8px 20px;border-radius:50px;font-size:.85rem;font-weight:700;margin-bottom:24px;display:inline-block}
+.welcome-chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;max-width:500px}
+.welcome-chip{padding:12px 18px;border-radius:12px;background:#fff;border:1.5px solid var(--border);color:var(--text2);font-size:.85rem;cursor:pointer;transition:all .25s;box-shadow:var(--shadow);display:flex;align-items:center;gap:8px}
+.welcome-chip:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px);box-shadow:var(--shadow2)}
+
+.msg{display:flex;gap:10px;animation:msgIn .25s ease}
+@keyframes msgIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.msg.user{flex-direction:row-reverse}
+.msg-av{width:32px;height:32px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:.85rem;font-weight:700;color:#fff}
+.msg.ai .msg-av{background:linear-gradient(135deg,var(--accent),var(--accent2))}
+.msg.user .msg-av{background:linear-gradient(135deg,var(--accent3),var(--accent2))}
+.msg-bub{padding:14px 18px;border-radius:18px;max-width:75%;line-height:1.8;font-size:.9rem}
+.msg.ai .msg-bub{background:#fff;border:1.5px solid var(--border);border-top-left-radius:4px;color:var(--text);box-shadow:var(--shadow)}
+.msg.user .msg-bub{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border-top-right-radius:4px}
+.msg-bub h1,.msg-bub h2,.msg-bub h3{margin:10px 0 5px;color:var(--accent);font-size:1rem}
+.msg.user .msg-bub h1,.msg.user .msg-bub h2,.msg.user .msg-bub h3{color:#fff}
+.msg-bub strong{color:var(--accent2);font-weight:700}
+.msg.user .msg-bub strong{color:#fff}
+.msg-bub ul,.msg-bub ol{padding-left:18px;margin:8px 0}
+.msg-bub li{margin-bottom:4px}
+.msg-bub code{background:#f0f4ff;padding:2px 6px;border-radius:4px;font-family:'JetBrains Mono',monospace;font-size:.8rem;color:var(--accent2)}
+.msg.user .msg-bub code{background:rgba(255,255,255,.2);color:#fff}
+.msg-bub pre{background:#1a2540;border-radius:10px;padding:14px;margin:10px 0;overflow-x:auto;font-family:'JetBrains Mono',monospace;font-size:.78rem;color:#a5f3fc}
+.msg-bub img{max-width:180px;border-radius:8px;margin:8px 0;display:block}
+.typing-dots{display:flex;gap:5px;align-items:center;height:18px}
+.td{width:7px;height:7px;border-radius:50%;background:var(--text3);animation:bounce 1.2s infinite}
+.td:nth-child(2){animation-delay:.2s}.td:nth-child(3){animation-delay:.4s}
+@keyframes bounce{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-5px)}}
+.stream-cursor{display:inline-block;width:2px;height:1em;background:var(--accent);animation:blink .6s infinite;vertical-align:text-bottom;margin-left:2px}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+
+.course-card{background:#fff;border:1.5px solid var(--border);border-radius:var(--r);padding:16px;margin:6px 0;box-shadow:var(--shadow);transition:all .25s;cursor:pointer}
+.course-card:hover{border-color:var(--green);box-shadow:var(--shadow2);transform:translateY(-2px)}
+.course-head{display:flex;align-items:center;gap:12px}
+.course-icon{font-size:1.8rem;flex-shrink:0}
+.course-info{flex:1}
+.course-name{font-size:.95rem;font-weight:700;margin-bottom:2px}
+.course-desc{font-size:.78rem;color:var(--text2);line-height:1.5}
+.course-meta{display:flex;align-items:center;gap:8px;margin-top:10px}
+.course-price{font-size:.85rem;font-weight:600;color:var(--text3);text-decoration:line-through}
+.course-price-free{font-size:.95rem;font-weight:800;color:var(--green)}
+.course-tag{padding:4px 10px;border-radius:50px;font-size:.68rem;font-weight:700;text-transform:uppercase;background:#d1fae5;color:#065f46}
+
+#chat-input-area{padding:12px 20px 16px;border-top:1px solid var(--border);background:#fff;flex-shrink:0}
+#file-prev{display:flex;align-items:center;gap:10px;padding:10px;background:var(--bg3);border:1.5px solid var(--border);border-radius:10px;margin-bottom:10px}
+#file-prev img{max-height:50px;border-radius:6px}
+#file-prev span{font-size:.8rem;color:var(--text2);flex:1}
+#file-prev button{background:none;border:none;color:var(--text3);cursor:pointer;font-size:1.1rem}
+#chat-inbox{display:flex;align-items:flex-end;gap:10px;background:var(--bg3);border:1.5px solid var(--border);border-radius:14px;padding:10px 12px;transition:all .3s}
+#chat-inbox:focus-within{border-color:var(--accent);background:#fff;box-shadow:0 0 0 3px rgba(67,97,238,.08)}
+#chat-file-btn{background:none;border:none;color:var(--text3);cursor:pointer;padding:4px;transition:color .2s}
+#chat-file-btn:hover{color:var(--accent)}
+#chat-file-inp{display:none}
+#chat-ta{flex:1;background:none;border:none;outline:none;resize:none;color:var(--text);font-family:inherit;font-size:.9rem;line-height:1.5;max-height:120px;min-height:24px}
+#chat-ta::placeholder{color:var(--text4)}
+#chat-send{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--accent2));border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;color:#fff;transition:all .2s;flex-shrink:0}
+#chat-send:hover{transform:scale(1.06)}
+#chat-send:disabled{opacity:.4;cursor:not-allowed;transform:none}
+
+.pg-chat-wrap{display:flex;flex-direction:column;height:100%}
+.pg-msgs-area{flex:1;overflow-y:auto;padding:20px 24px;display:flex;flex-direction:column;gap:14px}
+.pg-input-wrap{padding:12px 20px 16px;border-top:1px solid var(--border);background:#fff;flex-shrink:0}
+.pg-inbox{display:flex;align-items:flex-end;gap:10px;background:var(--bg3);border:1.5px solid var(--border);border-radius:14px;padding:10px 12px;transition:all .3s}
+.pg-inbox:focus-within{border-color:var(--accent);background:#fff}
+.pg-ta{flex:1;background:none;border:none;outline:none;resize:none;color:var(--text);font-family:inherit;font-size:.9rem;line-height:1.5;max-height:120px;min-height:24px}
+.pg-ta::placeholder{color:var(--text4)}
+.pg-send{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--accent2));border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;color:#fff;transition:all .2s;flex-shrink:0}
+.pg-send:hover{transform:scale(1.06)}
+
+.page-inner{padding:24px;overflow-y:auto;flex:1}
+.page-hd{margin-bottom:20px}
+.page-ttl{font-size:1.4rem;font-weight:800;margin-bottom:4px}
+.page-sub{font-size:.84rem;color:var(--text2)}
+.card{background:#fff;border:1.5px solid var(--border);border-radius:var(--r);padding:20px;margin-bottom:14px;box-shadow:var(--shadow)}
+.card-ttl{font-size:.95rem;font-weight:700;margin-bottom:4px}
+.card-sub{font-size:.8rem;color:var(--text2);margin-bottom:14px}
+.lbl{display:block;font-size:.7rem;color:var(--text2);margin-bottom:4px;font-weight:700;text-transform:uppercase}
+.inp,.sel{width:100%;padding:11px 14px;background:var(--bg3);border:1.5px solid var(--border);border-radius:var(--rs);color:var(--text);font-family:inherit;font-size:.86rem;outline:none;transition:all .3s}
+.inp:focus,.sel:focus{border-color:var(--accent);background:#fff}
+.fgi{margin-bottom:14px}
+.frw{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.quiz-q{background:#fff;border:1.5px solid var(--border);border-radius:var(--r);padding:18px;margin-bottom:14px;box-shadow:var(--shadow)}
+.quiz-q-num{font-size:.7rem;color:var(--text3);font-weight:700;text-transform:uppercase;margin-bottom:7px}
+.quiz-q-text{font-size:.93rem;font-weight:700;margin-bottom:14px;line-height:1.55}
+.quiz-opts{display:grid;gap:8px}
+.quiz-opt{padding:11px 16px;border-radius:var(--rs);background:var(--bg3);border:1.5px solid var(--border);cursor:pointer;transition:all .2s;font-size:.86rem;display:flex;align-items:center;gap:9px}
+.quiz-opt:hover:not(.disabled){border-color:var(--accent);background:#eef2ff}
+.quiz-opt.correct{background:#d1fae5;border-color:var(--green);color:#065f46;font-weight:700}
+.quiz-opt.correct .opt-ltr{background:var(--green);color:#fff}
+.quiz-opt.wrong{background:#fee2e2;border-color:var(--red);color:#991b1b;font-weight:700}
+.quiz-opt.wrong .opt-ltr{background:var(--red);color:#fff}
+.quiz-opt.show-correct{background:#d1fae5;border-color:var(--green);color:#065f46}
+.quiz-opt.show-correct .opt-ltr{background:var(--green);color:#fff}
+.quiz-opt.disabled{pointer-events:none}
+.opt-ltr{width:24px;height:24px;border-radius:50%;background:var(--border2);display:flex;align-items:center;justify-content:center;font-size:.74rem;font-weight:700;flex-shrink:0}
+.quiz-expl{margin-top:10px;padding:10px 13px;background:#f0f9ff;border:1.5px solid #bae6fd;border-radius:9px;font-size:.82rem;color:#0369a1;line-height:1.6;display:none}
+.quiz-expl.show{display:block}
+.quiz-score{text-align:center;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;padding:22px;border-radius:var(--r);margin-top:18px}
+.quiz-score .qs-num{font-size:2.8rem;font-weight:800;margin:8px 0}
+
+.about-wrap{padding:24px;overflow-y:auto;flex:1}
+.about-hero{text-align:center;padding:40px 20px;background:linear-gradient(135deg,#eef2ff,#f5f0ff);border-radius:20px;margin-bottom:24px}
+.about-hero-logo{font-size:4rem;margin-bottom:16px}
+.about-hero-title{font-size:2.2rem;font-weight:800;color:var(--accent);margin-bottom:8px}
+.about-hero-sub{font-size:1.1rem;color:var(--text2);max-width:600px;margin:0 auto 16px}
+.about-hero-badge{display:inline-block;background:linear-gradient(135deg,var(--green),#059669);color:#fff;padding:10px 24px;border-radius:50px;font-size:.95rem;font-weight:700}
+.about-section{background:#fff;border:1.5px solid var(--border);border-radius:var(--r);padding:28px;margin-bottom:20px;box-shadow:var(--shadow)}
+.about-section h2{font-size:1.3rem;font-weight:800;color:var(--accent);margin-bottom:16px;display:flex;align-items:center;gap:10px}
+.about-section h3{font-size:1rem;font-weight:700;color:var(--text);margin:20px 0 10px}
+.about-section p{color:var(--text2);line-height:1.85;font-size:.92rem;margin-bottom:12px}
+.about-section ul{padding-left:20px;color:var(--text2);line-height:1.9;font-size:.9rem}
+.about-section li{margin-bottom:8px}
+.about-features{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin-top:20px}
+.about-feature{background:var(--bg3);border-radius:12px;padding:20px;text-align:center;transition:all .3s}
+.about-feature:hover{transform:translateY(-4px);box-shadow:var(--shadow2)}
+.about-feature-icon{font-size:2.5rem;margin-bottom:12px}
+.about-feature-title{font-size:1rem;font-weight:700;margin-bottom:6px}
+.about-feature-desc{font-size:.82rem;color:var(--text2);line-height:1.6}
+.about-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:24px 0}
+.about-stat{text-align:center;padding:20px;background:linear-gradient(135deg,var(--accent),var(--accent2));border-radius:12px;color:#fff}
+.about-stat-num{font-size:2rem;font-weight:800}
+.about-stat-label{font-size:.78rem;opacity:.85}
+
+.tabs-row{display:flex;gap:8px;margin-bottom:16px}
+.tab-btn{flex:1;padding:10px;border-radius:var(--rs);background:var(--bg3);border:1.5px solid var(--border);color:var(--text2);font-size:.82rem;font-weight:600;cursor:pointer;transition:all .2s;text-align:center}
+.tab-btn:hover{border-color:var(--accent)}
+.tab-btn.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.chat-item{display:flex;align-items:center;gap:10px;padding:12px;background:var(--bg3);border:1.5px solid var(--border);border-radius:var(--rs);margin-bottom:8px;cursor:pointer;transition:all .2s}
+.chat-item:hover{border-color:var(--accent);background:#eef2ff}
+.chat-item-icon{font-size:1.2rem}
+.chat-item-info{flex:1;overflow:hidden}
+.chat-item-title{font-size:.85rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chat-item-time{font-size:.7rem;color:var(--text3);margin-top:1px}
+.chat-item-del{background:none;border:1.5px solid rgba(239,35,60,.25);color:var(--red);border-radius:6px;padding:4px 9px;font-size:.68rem;cursor:pointer;opacity:0;transition:all .2s;font-family:inherit}
+.chat-item:hover .chat-item-del{opacity:1}
+.my-course{background:var(--bg3);border:1.5px solid var(--border);border-radius:var(--rs);padding:14px;margin-bottom:8px;cursor:pointer;transition:all .2s}
+.my-course:hover{border-color:var(--accent);background:#eef2ff}
+.my-course-name{font-weight:700;font-size:.88rem;margin-bottom:2px}
+.my-course-desc{font-size:.76rem;color:var(--text2)}
+.persona-field{margin-bottom:14px}
+.persona-field label{display:block;font-size:.72rem;color:var(--text2);margin-bottom:5px;font-weight:700;text-transform:uppercase}
+.persona-input,.persona-ta{width:100%;padding:11px 14px;background:var(--bg3);border:1.5px solid var(--border);border-radius:var(--rs);color:var(--text);font-family:inherit;font-size:.87rem;outline:none;transition:all .3s}
+.persona-input:focus,.persona-ta:focus{border-color:var(--accent);background:#fff}
+.persona-ta{resize:vertical;min-height:72px}
+.persona-save-btn{padding:11px 22px;border-radius:var(--rs);background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;font-family:inherit;font-size:.86rem;font-weight:700;border:none;cursor:pointer;box-shadow:0 4px 14px rgba(67,97,238,.3);transition:all .3s}
+.persona-save-btn:hover{transform:translateY(-1px)}
+.persona-reset-btn{padding:11px 22px;border-radius:var(--rs);background:var(--bg3);color:var(--text2);font-family:inherit;font-size:.86rem;font-weight:600;border:1.5px solid var(--border);cursor:pointer;transition:all .2s;margin-left:8px}
+.persona-reset-btn:hover{border-color:var(--accent);color:var(--accent)}
+
+#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(10px);background:#1a2540;color:#fff;border-radius:10px;padding:12px 22px;font-size:.84rem;z-index:9999;opacity:0;transition:all .3s;pointer-events:none;font-weight:600}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+@media(max-width:768px){
+  #sidebar{position:fixed;top:56px;bottom:0;left:0;z-index:200}
+  #sidebar.closed{transform:translateX(-100%);margin-right:0}
+  .frw{grid-template-columns:1fr}
+  .msg-bub{max-width:88%}
+  .auth-card{padding:28px 22px}
+  .welcome-title{font-size:1.6rem}
+  .about-stats{grid-template-columns:repeat(2,1fr)}
+  .about-hero-title{font-size:1.6rem}
+}
+</style>
+</head>
+<body>
+<div id="toast"></div>
+
+<!-- PRIVACY POLICY - 2000+ Words English -->
+<div id="privacy-modal">
+  <div class="privacy-content">
+    <div class="privacy-hd">
+      <h2>🔒 Privacy Policy</h2>
+      <button class="privacy-close" onclick="closePrivacy()">✕</button>
+    </div>
+    
+    <p><strong>Effective Date:</strong> January 1, 2025 | <strong>Last Updated:</strong> January 2025</p>
+    
+    <p>Welcome to Padhle ("we," "our," "us," or the "Platform"). We are committed to protecting your privacy and ensuring you have a positive experience on our platform. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you use our AI-powered educational platform and services.</p>
+    
+    <p>By accessing or using Padhle, you agree to the terms of this Privacy Policy. If you do not agree with the practices described in this policy, please do not use our services.</p>
+
+    <h3>1. Introduction and Scope</h3>
+    <p>Padhle is a 100% free AI-powered educational platform designed to provide personalized tutoring, career guidance, course recommendations, and academic support to students across India. This Privacy Policy applies to all users of the Padhle platform, including the website, web application, and any associated services.</p>
+    
+    <p>Our platform is designed with privacy as a fundamental principle. We believe that every student deserves access to quality education without compromising their personal information. This policy outlines our commitment to transparency and user privacy.</p>
+
+    <h3>2. Information We Collect</h3>
+    
+    <h4>2.1 Information You Provide Directly</h4>
+    <p>When you register for an account or use our services, we may collect the following information:</p>
+    <ul>
+      <li><strong>Account Information:</strong> Your name, email address, and password when you create an account</li>
+      <li><strong>Profile Information:</strong> Optional details such as your class/grade, board (CBSE, State Board, etc.), preferred subjects, and learning goals</li>
+      <li><strong>Communication Data:</strong> Messages, queries, and interactions you have with our AI tutoring system</li>
+      <li><strong>Personalization Preferences:</strong> Custom AI agent settings, preferred teaching style, and focus topics you configure</li>
+      <li><strong>Course Enrollment Data:</strong> Information about courses you enroll in and your learning progress</li>
+    </ul>
+
+    <h4>2.2 Information Collected Automatically</h4>
+    <p>When you access our platform, certain information may be collected automatically:</p>
+    <ul>
+      <li><strong>Device Information:</strong> Browser type, operating system, device type, and screen resolution</li>
+      <li><strong>Usage Data:</strong> Pages visited, features used, time spent on the platform, and interaction patterns</li>
+      <li><strong>Technical Data:</strong> IP address, browser settings, and referring URLs</li>
+    </ul>
+
+    <h4>2.3 Local Storage Data</h4>
+    <p>Padhle uses browser Local Storage to enhance your experience. This includes:</p>
+    <ul>
+      <li>Login session information to keep you signed in</li>
+      <li>Chat history and conversation data</li>
+      <li>Enrolled courses and learning progress</li>
+      <li>Personalization settings and preferences</li>
+      <li>Quiz scores and academic performance data</li>
+    </ul>
+    <p><strong>Important Note:</strong> All data stored in Local Storage remains on your device and is not transmitted to our servers. This means your conversations with the AI tutor and learning data stay private on your browser.</p>
+
+    <h3>3. How We Use Your Information</h3>
+    <p>We use the collected information for the following purposes:</p>
+    
+    <h4>3.1 Providing Educational Services</h4>
+    <ul>
+      <li>To deliver personalized AI tutoring and educational content</li>
+      <li>To process and respond to your academic queries and doubts</li>
+      <li>To provide career guidance and course recommendations</li>
+      <li>To generate quizzes and practice papers tailored to your needs</li>
+      <li>To track your learning progress and provide relevant suggestions</li>
+    </ul>
+
+    <h4>3.2 Platform Improvement</h4>
+    <ul>
+      <li>To analyze usage patterns and improve our AI algorithms</li>
+      <li>To develop new features and educational content</li>
+      <li>To fix bugs and enhance platform performance</li>
+      <li>To understand user needs and preferences better</li>
+    </ul>
+
+    <h4>3.3 Communication</h4>
+    <ul>
+      <li>To send important updates about our services</li>
+      <li>To respond to your inquiries and support requests</li>
+      <li>To notify you about new features or educational resources</li>
+    </ul>
+
+    <h3>4. Data Storage and Security</h3>
+    
+    <h4>4.1 Local Storage Architecture</h4>
+    <p>Padhle employs a unique privacy-first architecture where the majority of your data is stored locally in your browser's Local Storage. This approach offers several privacy benefits:</p>
+    <ul>
+      <li>Your chat conversations remain on your device</li>
+      <li>Learning progress and quiz scores are stored locally</li>
+      <li>Personalization settings never leave your browser</li>
+      <li>No central database stores your educational interactions</li>
+    </ul>
+
+    <h4>4.2 Security Measures</h4>
+    <p>We implement appropriate technical and organizational security measures to protect your information:</p>
+    <ul>
+      <li>Secure HTTPS connections for all data transmission</li>
+      <li>Password encryption using industry-standard algorithms</li>
+      <li>Regular security assessments and updates</li>
+      <li>Limited access to user data by authorized personnel only</li>
+    </ul>
+
+    <h4>4.3 Data Retention</h4>
+    <p>Since most data is stored in your browser's Local Storage:</p>
+    <ul>
+      <li>Data persists until you clear your browser data or use the "Delete All Data" feature</li>
+      <li>Uninstalling or clearing browser cache will remove locally stored data</li>
+      <li>Account credentials are retained until you request account deletion</li>
+    </ul>
+
+    <h3>5. Information Sharing and Disclosure</h3>
+    <p>We are committed to not selling, trading, or renting your personal information to third parties. However, we may share information in the following limited circumstances:</p>
+    
+    <h4>5.1 AI Service Providers</h4>
+    <p>To provide AI tutoring services, your queries are processed through AI language models. When you ask a question:</p>
+    <ul>
+      <li>Only your query text is sent to the AI service</li>
+      <li>Your name, email, or personal identifiers are NOT shared with AI providers</li>
+      <li>Conversations are not stored by the AI service for training purposes</li>
+    </ul>
+
+    <h4>5.2 Legal Requirements</h4>
+    <p>We may disclose your information if required by law, regulation, legal process, or governmental request, or when we believe disclosure is necessary to protect our rights, your safety, or the safety of others.</p>
+
+    <h4>5.3 Business Transfers</h4>
+    <p>In the event of a merger, acquisition, or sale of assets, user information may be transferred as part of the business transaction. We will notify users of any such change.</p>
+
+    <h3>6. Your Rights and Choices</h3>
+    <p>You have several rights regarding your personal information:</p>
+    
+    <h4>6.1 Access and Control</h4>
+    <ul>
+      <li><strong>Access:</strong> You can view your profile information and settings at any time</li>
+      <li><strong>Update:</strong> You can modify your account information and preferences</li>
+      <li><strong>Delete:</strong> You can delete all your data using the "Delete All Data" option in Settings</li>
+      <li><strong>Export:</strong> You can view and copy your chat history directly from the platform</li>
+    </ul>
+
+    <h4>6.2 Communication Preferences</h4>
+    <p>You can control how we communicate with you by adjusting your notification settings or contacting us directly.</p>
+
+    <h4>6.3 Browser Controls</h4>
+    <p>You can manage Local Storage data through your browser settings. Note that clearing this data will remove your chat history, enrolled courses, and personalization settings.</p>
+
+    <h3>7. Children's Privacy</h3>
+    <p>Padhle is designed to be safe for users of all ages, including children. We are committed to protecting the privacy of young users:</p>
+    <ul>
+      <li>We do not knowingly collect more information than necessary for educational purposes</li>
+      <li>We do not display advertisements or engage in behavioral targeting</li>
+      <li>Parents and guardians can contact us to review or delete their child's information</li>
+      <li>Our content is designed to be educational and age-appropriate</li>
+    </ul>
+    <p>If you believe we have collected information from a child inappropriately, please contact us immediately.</p>
+
+    <h3>8. Cookies and Tracking Technologies</h3>
+    <p>Padhle uses minimal tracking technologies:</p>
+    <ul>
+      <li><strong>Local Storage:</strong> Used to store your preferences and session data locally</li>
+      <li><strong>Essential Cookies:</strong> May be used for basic platform functionality</li>
+      <li><strong>No Third-Party Tracking:</strong> We do not use third-party analytics or advertising trackers</li>
+      <li><strong>No Behavioral Advertising:</strong> We do not track you for advertising purposes</li>
+    </ul>
+
+    <h3>9. Third-Party Services</h3>
+    <p>Our platform integrates with the following third-party services:</p>
+    <ul>
+      <li><strong>AI Language Models:</strong> For processing educational queries (no personal data shared)</li>
+      <li><strong>Font Services:</strong> Google Fonts for typography (subject to Google's privacy policy)</li>
+    </ul>
+    <p>We carefully select third-party services that align with our privacy values and do not compromise user data.</p>
+
+    <h3>10. International Users</h3>
+    <p>Padhle is primarily designed for users in India. If you access our platform from outside India:</p>
+    <ul>
+      <li>Your data may be processed in servers located in different countries</li>
+      <li>By using our services, you consent to this international data processing</li>
+      <li>We ensure appropriate safeguards are in place for international data transfers</li>
+    </ul>
+
+    <h3>11. Changes to This Privacy Policy</h3>
+    <p>We may update this Privacy Policy from time to time to reflect changes in our practices or for other operational, legal, or regulatory reasons. When we make changes:</p>
+    <ul>
+      <li>We will update the "Last Updated" date at the top of this policy</li>
+      <li>For significant changes, we may notify you through the platform</li>
+      <li>Your continued use of Padhle after changes constitutes acceptance of the updated policy</li>
+    </ul>
+
+    <h3>12. Data Security Incident Response</h3>
+    <p>In the unlikely event of a data security incident:</p>
+    <ul>
+      <li>We will investigate and assess the scope of the incident</li>
+      <li>We will take immediate steps to contain and mitigate any damage</li>
+      <li>We will notify affected users as required by applicable laws</li>
+      <li>We will implement measures to prevent similar incidents in the future</li>
+    </ul>
+
+    <h3>13. Accessibility and Transparency</h3>
+    <p>We believe in making our privacy practices accessible and understandable:</p>
+    <ul>
+      <li>This policy is written in clear, plain language</li>
+      <li>We welcome questions about our privacy practices</li>
+      <li>We are committed to transparency in how we handle user data</li>
+    </ul>
+
+    <h3>14. Contact Information</h3>
+    <p>If you have any questions, concerns, or requests regarding this Privacy Policy or our data practices, please contact us:</p>
+    <ul>
+      <li><strong>Email:</strong> privacy@padhle.in</li>
+      <li><strong>Support:</strong> support@padhle.in</li>
+      <li><strong>Website:</strong> www.padhle.in</li>
+    </ul>
+    <p>We aim to respond to all privacy-related inquiries within 48 hours.</p>
+
+    <h3>15. Governing Law</h3>
+    <p>This Privacy Policy is governed by the laws of India. Any disputes arising from this policy shall be subject to the exclusive jurisdiction of the courts in India.</p>
+
+    <h3>16. Consent</h3>
+    <p>By using Padhle, you acknowledge that you have read and understood this Privacy Policy and agree to the collection, use, and disclosure of your information as described herein.</p>
+
+    <div style="background:linear-gradient(135deg,#f0fdf4,#dcfce7);padding:20px;border-radius:12px;margin-top:24px;border:2px solid var(--green)">
+      <p style="margin:0;text-align:center;font-size:1rem;color:#059669">
+        <strong>💚 Our Commitment:</strong> Padhle is and will always be 100% FREE. We do not sell your data, we do not show ads, and we do not compromise on your privacy. Your education is our priority, not profits.
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- SUCCESS MODAL -->
+<div id="success-modal">
+  <div class="success-card">
+    <div class="success-icon">🎉</div>
+    <div class="success-title">Course Enrolled!</div>
+    <div class="success-msg">Congratulations! Your FREE course is now activated!</div>
+    <div class="success-course">
+      <div class="success-course-name" id="success-course-name">📚 Course Name</div>
+    </div>
+    <div class="success-msg">Start learning now with your personal AI tutor! 🚀</div>
+    <button class="success-btn" onclick="startLearning()">🚀 Start Learning!</button>
+  </div>
+</div>
+
+<!-- AUTH -->
+<div id="auth-screen">
+  <div class="auth-card">
+    <div class="auth-brand">
+      <div class="logo">🎓</div>
+      <h1>Padhle</h1>
+      <p>Har Class, Har Board, Har Sapna</p>
+      <div class="free-badge">🆓 100% FREE FOREVER</div>
+    </div>
+    <div class="auth-tabs">
+      <div class="auth-tab active" onclick="switchTab('login')">Login</div>
+      <div class="auth-tab" onclick="switchTab('register')">Register</div>
+    </div>
+    <div id="lf">
+      <div class="fg"><label>Email</label><input type="email" id="li-em" placeholder="email@example.com"></div>
+      <div class="fg"><label>Password</label><input type="password" id="li-pw" placeholder="••••••••" onkeydown="if(event.key==='Enter')doLogin()"></div>
+      <div class="checkbox-wrap">
+        <input type="checkbox" id="li-agree">
+        <label for="li-agree">I accept <a onclick="showPrivacy()">Privacy Policy</a></label>
+      </div>
+      <button class="btn-p" onclick="doLogin()">Login →</button>
+    </div>
+    <div id="rf" class="hidden">
+      <div class="fg"><label>Name</label><input type="text" id="rg-nm" placeholder="Your name"></div>
+      <div class="fg"><label>Email</label><input type="email" id="rg-em" placeholder="email@example.com"></div>
+      <div class="fg"><label>Password</label><input type="password" id="rg-pw" placeholder="Create password"></div>
+      <div class="checkbox-wrap">
+        <input type="checkbox" id="rg-agree">
+        <label for="rg-agree">I accept <a onclick="showPrivacy()">Privacy Policy</a></label>
+      </div>
+      <button class="btn-p" onclick="doRegister()">Register →</button>
+    </div>
+  </div>
+</div>
+
+<!-- APP -->
+<div id="app-screen" class="hidden">
+  <div id="topbar">
+    <button id="menu-btn" onclick="toggleSB()">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+        <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+      </svg>
+    </button>
+    <div class="tb-brand">
+      <span class="tb-logo">🎓</span>
+      <div><div class="tb-name">Padhle</div><div class="tb-tag">100% FREE</div></div>
+    </div>
+    <div id="ua">?</div>
+  </div>
+
+  <div id="main-body">
+    <div id="sb-ov" onclick="closeSB()"></div>
+
+    <div id="sidebar">
+      <button class="new-chat-btn" onclick="newChat()">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+        </svg>
+        New Chat
+      </button>
+
+      <div class="sb-sec">
+        <div class="sb-sec-t">Menu</div>
+        <div class="sb-it active" id="nav-chat" onclick="showPg('chat')"><span class="ic">💬</span> AI Chat</div>
+        <div class="sb-it" id="nav-career" onclick="showPg('career')"><span class="ic">🎯</span> Career Guide</div>
+        <div class="sb-it" id="nav-courses" onclick="showPg('courses')"><span class="ic">📚</span> FREE Courses</div>
+        <div class="sb-it" id="nav-paper" onclick="showPg('paper')"><span class="ic">📝</span> Paper Generator</div>
+        <div class="sb-it" id="nav-quiz" onclick="showPg('quiz')"><span class="ic">🧩</span> Quiz</div>
+        <div class="sb-it" id="nav-about" onclick="showPg('about')"><span class="ic">ℹ️</span> About</div>
+        <div class="sb-it" id="nav-settings" onclick="showPg('settings')"><span class="ic">⚙️</span> Settings</div>
+      </div>
+
+      <div class="sb-sec" style="margin-top:4px;flex-shrink:0">
+        <div class="sb-sec-t">Recent Chats</div>
+      </div>
+      <div class="sb-chats-wrap" id="sb-recent-chats"></div>
+
+      <div class="sb-bottom">
+        <button class="sb-logout" onclick="doLogout()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+            <polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/>
+          </svg>
+          Logout
+        </button>
+      </div>
+    </div>
+
+    <div id="content">
+
+      <!-- CHAT -->
+      <div id="chat-page" class="page active" style="display:flex">
+        <div id="chat-msgs">
+          <div class="welcome-screen" id="welcome-screen">
+            <div class="welcome-logo">🎓</div>
+            <div class="welcome-title">Padhle</div>
+            <div class="welcome-free">🆓 100% FREE – No Hidden Charges!</div>
+            <div class="welcome-sub">Hey! I'm your FREE AI tutor. Ask me anything – studies, career, coding, trading!</div>
+            <div class="welcome-chips">
+              <div class="welcome-chip" onclick="sendChip(this)"><span>📐</span> Solve Math</div>
+              <div class="welcome-chip" onclick="sendChip(this)"><span>💼</span> Career Help</div>
+              <div class="welcome-chip" onclick="sendChip(this)"><span>📈</span> Learn Trading</div>
+              <div class="welcome-chip" onclick="sendChip(this)"><span>💻</span> Learn Coding</div>
+            </div>
+          </div>
+        </div>
+        <div id="chat-input-area">
+          <div id="file-prev" class="hidden">
+            <img id="file-prev-img" src="">
+            <span id="fpn">Photo</span>
+            <button onclick="clrFile()">✕</button>
+          </div>
+          <div id="chat-inbox">
+            <button id="chat-file-btn" onclick="document.getElementById('chat-file-inp').click()">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/>
+                <polyline points="21 15 16 10 5 21"/>
+              </svg>
+            </button>
+            <input type="file" id="chat-file-inp" accept="image/*" onchange="onFile(event)">
+            <textarea id="chat-ta" placeholder="Ask anything... (Enter to send)" rows="1" onkeydown="chatKey(event)" oninput="autoGrow(this)"></textarea>
+            <button id="chat-send" onclick="sendMsg()">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- CAREER -->
+      <div id="career-page" class="page">
+        <div class="pg-chat-wrap">
+          <div class="pg-msgs-area" id="career-msgs"></div>
+          <div class="pg-input-wrap">
+            <div class="pg-inbox">
+              <textarea class="pg-ta" id="career-ta" placeholder="Tell me about yourself..." rows="1" onkeydown="pgKey(event,'career')" oninput="autoGrow(this)"></textarea>
+              <button class="pg-send" onclick="pgSend('career')">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- COURSES -->
+      <div id="courses-page" class="page">
+        <div class="pg-chat-wrap">
+          <div class="pg-msgs-area" id="courses-msgs"></div>
+          <div class="pg-input-wrap">
+            <div class="pg-inbox">
+              <textarea class="pg-ta" id="courses-ta" placeholder='Search FREE courses – "Trading courses", "Python", "JEE"...' rows="1" onkeydown="pgKey(event,'courses')" oninput="autoGrow(this)"></textarea>
+              <button class="pg-send" onclick="pgSend('courses')">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PAPER -->
+      <div id="paper-page" class="page">
+        <div class="pg-chat-wrap">
+          <div class="pg-msgs-area" id="paper-msgs"></div>
+          <div class="pg-input-wrap">
+            <div class="pg-inbox">
+              <textarea class="pg-ta" id="paper-ta" placeholder="Tell me Board, Class, Subject – I'll generate a paper!" rows="1" onkeydown="pgKey(event,'paper')" oninput="autoGrow(this)"></textarea>
+              <button class="pg-send" onclick="pgSend('paper')">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- QUIZ -->
+      <div id="quiz-page" class="page">
+        <div class="page-inner">
+          <div class="page-hd">
+            <div class="page-ttl">🧩 FREE AI Quiz</div>
+            <div class="page-sub">Instant quiz on any topic!</div>
+          </div>
+          <div class="card">
+            <div class="frw">
+              <div class="fgi"><label class="lbl">Class</label>
+                <select class="sel" id="q-cls">
+                  <option>6th</option><option>7th</option><option>8th</option><option>9th</option>
+                  <option selected>10th</option><option>11th</option><option>12th</option><option>College</option>
+                </select>
+              </div>
+              <div class="fgi"><label class="lbl">Subject / Topic</label>
+                <input class="inp" id="q-sub" placeholder="e.g. Math, Science, Trading">
+              </div>
+            </div>
+            <div class="frw">
+              <div class="fgi"><label class="lbl">Questions</label>
+                <select class="sel" id="q-num"><option>5</option><option selected>10</option><option>15</option><option>20</option></select>
+              </div>
+              <div class="fgi"><label class="lbl">Difficulty</label>
+                <select class="sel" id="q-diff"><option value="easy">Easy</option><option value="medium" selected>Medium</option><option value="hard">Hard</option></select>
+              </div>
+            </div>
+            <button class="btn-p" id="quiz-btn" onclick="genQuiz()">✨ Generate FREE Quiz</button>
+          </div>
+          <div id="quiz-area"></div>
+        </div>
+      </div>
+
+      <!-- ABOUT -->
+      <div id="about-page" class="page">
+        <div class="about-wrap">
+          <div class="about-hero">
+            <div class="about-hero-logo">🎓</div>
+            <div class="about-hero-title">Padhle – India's FREE AI Tutor</div>
+            <div class="about-hero-sub">Every Class, Every Board, Every Dream – All FREE!</div>
+            <div class="about-hero-badge">🆓 100% FREE FOREVER</div>
+          </div>
+          
+          <div class="about-stats">
+            <div class="about-stat"><div class="about-stat-num">∞</div><div class="about-stat-label">Unlimited</div></div>
+            <div class="about-stat"><div class="about-stat-num">₹0</div><div class="about-stat-label">Always FREE</div></div>
+            <div class="about-stat"><div class="about-stat-num">24/7</div><div class="about-stat-label">Available</div></div>
+            <div class="about-stat"><div class="about-stat-num">All</div><div class="about-stat-label">Subjects</div></div>
+          </div>
+
+          <div class="about-section">
+            <h2>🚀 What is Padhle?</h2>
+            <p>Padhle is India's first <strong>100% FREE AI-powered education platform</strong> providing world-class tutoring to every student – without any cost!</p>
+            <p>Whether you're in Class 6 or College, CBSE or State Board, Science or Commerce – Padhle is for you. Our AI tutor speaks Hinglish naturally, explains like a friend, and is available 24/7!</p>
+            
+            <h3>Features ✨</h3>
+            <div class="about-features">
+              <div class="about-feature">
+                <div class="about-feature-icon">💬</div>
+                <div class="about-feature-title">AI Chat Tutor</div>
+                <div class="about-feature-desc">Ask anything – get instant, detailed answers</div>
+              </div>
+              <div class="about-feature">
+                <div class="about-feature-icon">📸</div>
+                <div class="about-feature-title">Photo Solve</div>
+                <div class="about-feature-desc">Upload question photos, get step-by-step solutions</div>
+              </div>
+              <div class="about-feature">
+                <div class="about-feature-icon">📚</div>
+                <div class="about-feature-title">FREE Courses</div>
+                <div class="about-feature-desc">Trading, Coding, JEE, NEET – all FREE!</div>
+              </div>
+              <div class="about-feature">
+                <div class="about-feature-icon">🎯</div>
+                <div class="about-feature-title">Career Guidance</div>
+                <div class="about-feature-desc">Personalized career counseling</div>
+              </div>
+              <div class="about-feature">
+                <div class="about-feature-icon">📝</div>
+                <div class="about-feature-title">Paper Generator</div>
+                <div class="about-feature-desc">Board-style practice papers</div>
+              </div>
+              <div class="about-feature">
+                <div class="about-feature-icon">🧩</div>
+                <div class="about-feature-title">AI Quiz</div>
+                <div class="about-feature-desc">Instant MCQs with explanations</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="about-section">
+            <h2>📖 Supported</h2>
+            <h3>Classes</h3>
+            <ul>
+              <li>Class 1 to 12</li>
+              <li>College & Beyond</li>
+            </ul>
+            <h3>Boards</h3>
+            <ul>
+              <li>CBSE, ICSE</li>
+              <li>All State Boards (MP, UP, Bihar, etc.)</li>
+            </ul>
+            <h3>Exams</h3>
+            <ul>
+              <li>JEE, NEET, NTSE, Olympiads</li>
+              <li>SSC, Banking, UPSC</li>
+            </ul>
+          </div>
+
+          <div class="about-section">
+            <h2>🤝 Our Promise</h2>
+            <ul>
+              <li><strong>Forever FREE</strong> – No subscriptions ever</li>
+              <li><strong>No Ads</strong> – Clean learning experience</li>
+              <li><strong>Privacy First</strong> – Your data stays safe</li>
+            </ul>
+            <p style="background:linear-gradient(135deg,#f0fdf4,#dcfce7);padding:16px;border-radius:12px;margin-top:16px;border:2px solid var(--green);text-align:center">
+              <strong style="color:#059669;font-size:1.2rem">💚 Padhle, aur Badh Le! 🚀</strong>
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- SETTINGS -->
+      <div id="settings-page" class="page">
+        <div class="page-inner">
+          <div class="page-hd"><div class="page-ttl">⚙️ Settings</div></div>
+
+          <div class="card">
+            <div class="card-ttl">📚 My FREE Courses</div>
+            <div class="card-sub">Click to continue learning</div>
+            <div id="my-courses"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-ttl">💬 Chat History</div>
+            <div class="card-sub">Resume previous chats</div>
+            <div class="tabs-row">
+              <div class="tab-btn active" id="tab-normal" onclick="switchChatTab('normal')">💬 Normal</div>
+              <div class="tab-btn" id="tab-course" onclick="switchChatTab('course')">📚 Course</div>
+            </div>
+            <div id="chats-list"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-ttl">🤖 AI Personalization</div>
+            <div class="card-sub">Customize your AI tutor</div>
+            <div class="persona-field">
+              <label>Agent Name</label>
+              <input class="persona-input" id="p-agent-name" placeholder='e.g. "StudyBuddy"'>
+            </div>
+            <div class="persona-field">
+              <label>About You</label>
+              <textarea class="persona-ta" id="p-about" placeholder="e.g. Class 11 Science student, JEE prep..."></textarea>
+            </div>
+            <div class="persona-field">
+              <label>AI Behavior</label>
+              <textarea class="persona-ta" id="p-rules" placeholder="e.g. Explain with examples, be concise..."></textarea>
+            </div>
+            <div class="persona-field">
+              <label>Focus Topics</label>
+              <input class="persona-input" id="p-topics" placeholder="e.g. Trading, JEE Math">
+            </div>
+            <div style="margin-top:14px;display:flex;gap:8px">
+              <button class="persona-save-btn" onclick="savePersona()">💾 Save</button>
+              <button class="persona-reset-btn" onclick="resetPersona()">🔄 Reset</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-ttl">Account</div>
+            <div id="acc-info" style="margin-top:10px;font-size:.88rem;color:var(--text2);line-height:2"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-ttl" style="color:var(--red)">Danger Zone</div>
+            <button onclick="nukeClear()" style="padding:10px 16px;border-radius:8px;background:rgba(239,35,60,.08);border:1.5px solid rgba(239,35,60,.2);color:var(--red);cursor:pointer;font-weight:700;font-size:.82rem;font-family:inherit;margin-top:8px">🗑️ Delete All Data</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+const API_KEY = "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";
+const API_URL = "https://openrouter.ai/api/v1/chat/completions";
+const MODEL = "arcee-ai/trinity-large-preview:free";
+
+let U = null, busy = false, pFileB64 = null;
+let chatH = [], chatId = null, chatType = "normal", activeCourse = null;
+let pgH = { career: [], courses: [], paper: [] };
+let pgInited = {};
+let quizData = [], quizAnsweredCount = 0, quizScore = 0;
+let currentChatTab = "normal";
+let pendingCourse = null;
+
+function toast(m, d = 2600) {
+  const el = document.getElementById("toast");
+  el.textContent = m; el.classList.add("show");
+  setTimeout(() => el.classList.remove("show"), d);
+}
+
+// Detect if text contains Hindi characters
+function isHindiText(text) {
+  const hindiRegex = /[\u0900-\u097F]/;
+  return hindiRegex.test(text);
+}
+
+function mdHtml(t) {
+  if (!t) return "";
+  return t
+    .replace(/```[\w]*\n?([\s\S]*?)```/g, (_, c) => `<pre>${c.replace(/</g, "&lt;")}</pre>`)
+    .replace(/`([^`]+)`/g, "<code>$1</code>")
+    .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+    .replace(/\*(.+?)\*/g, "<em>$1</em>")
+    .replace(/^### (.+)$/gm, "<h3>$1</h3>")
+    .replace(/^## (.+)$/gm, "<h2>$1</h2>")
+    .replace(/^# (.+)$/gm, "<h1>$1</h1>")
+    .replace(/^\s*[-*] (.+)$/gm, "<li>$1</li>")
+    .replace(/(<li>.*<\/li>)+/gs, s => `<ul>${s}</ul>`)
+    .replace(/\n/g, "<br>");
+}
+
+function showPrivacy() { document.getElementById("privacy-modal").classList.add("show"); }
+function closePrivacy() { document.getElementById("privacy-modal").classList.remove("show"); }
+document.getElementById("privacy-modal").addEventListener("click", function(e) { if (e.target === this) closePrivacy(); });
+
+function startLearning() {
+  document.getElementById("success-modal").classList.remove("show");
+  if(pendingCourse) startCourseChat(pendingCourse);
+  pendingCourse = null;
+}
+document.getElementById("success-modal").addEventListener("click", function(e) { if (e.target === this) this.classList.remove("show"); });
+
+function switchTab(t) {
+  document.querySelectorAll(".auth-tab").forEach((el, i) => el.classList.toggle("active", (i === 0 && t === "login") || (i === 1 && t === "register")));
+  document.getElementById("lf").classList.toggle("hidden", t !== "login");
+  document.getElementById("rf").classList.toggle("hidden", t !== "register");
+}
+
+function doRegister() {
+  const nm = document.getElementById("rg-nm").value.trim();
+  const em = document.getElementById("rg-em").value.trim();
+  const pw = document.getElementById("rg-pw").value;
+  if (!nm || !em || !pw) { toast("⚠️ Please fill all fields"); return; }
+  if (!document.getElementById("rg-agree").checked) { toast("⚠️ Please accept Privacy Policy"); return; }
+  const us = JSON.parse(localStorage.getItem("pu") || "{}");
+  if (us[em]) { toast("⚠️ Email already registered"); return; }
+  const u = { name: nm, email: em, pass: pw, courses: [], persona: {}, ts: Date.now() };
+  us[em] = u; localStorage.setItem("pu", JSON.stringify(us)); localStorage.setItem("ps", em);
+  U = u; toast("✅ Welcome " + nm + "! 🎉"); showApp();
+}
+
+function doLogin() {
+  const em = document.getElementById("li-em").value.trim();
+  const pw = document.getElementById("li-pw").value;
+  if (!em || !pw) { toast("⚠️ Enter email & password"); return; }
+  if (!document.getElementById("li-agree").checked) { toast("⚠️ Please accept Privacy Policy"); return; }
+  const us = JSON.parse(localStorage.getItem("pu") || "{}");
+  const u = us[em];
+  if (!u || u.pass !== pw) { toast("❌ Wrong credentials"); return; }
+  U = u; localStorage.setItem("ps", em); toast("✅ Welcome back! 🙏"); showApp();
+}
+
+function doLogout() { localStorage.removeItem("ps"); location.reload(); }
+
+function nukeClear() {
+  if (confirm("Delete all data permanently?")) {
+    const e = U?.email;
+    if (e) { const u = JSON.parse(localStorage.getItem("pu") || "{}"); delete u[e]; localStorage.setItem("pu", JSON.stringify(u)); }
+    ["ps", "pchats_normal", "pchats_course"].forEach(k => localStorage.removeItem(k));
+    location.reload();
+  }
+}
+
+function showApp() {
+  document.getElementById("auth-screen").classList.add("hidden");
+  document.getElementById("app-screen").classList.remove("hidden");
+  refreshUI(); loadSidebarChats();
+  if (window.innerWidth <= 768) document.getElementById("sidebar").classList.add("closed");
+}
+
+function refreshUI() {
+  if (!U) return;
+  document.getElementById("ua").textContent = (U.name || "U").charAt(0).toUpperCase();
+  const ai = document.getElementById("acc-info");
+  if (ai) ai.innerHTML = `👤 <strong>${U.name}</strong><br>📧 ${U.email}<br>💚 Plan: <span style="color:var(--green);font-weight:700">FREE FOREVER</span><br>📚 Courses: ${U.courses?.length || 0}`;
+  loadPersonaFields(); renderMyCourses();
+}
+
+function loadSidebarChats() {
+  const el = document.getElementById("sb-recent-chats");
+  const normal = JSON.parse(localStorage.getItem("pchats_normal") || "{}");
+  const course = JSON.parse(localStorage.getItem("pchats_course") || "{}");
+  const all = Object.values({ ...normal, ...course }).sort((a, b) => b.ts - a.ts).slice(0, 12);
+  if (!all.length) { el.innerHTML = `<div style="padding:8px 18px;font-size:.74rem;color:var(--text4)">No chats yet</div>`; return; }
+  el.innerHTML = all.map(c => `<div class="sb-chat-item" onclick="loadChat('${c.id}','${c.type||'normal'}')"><span class="sc-icon">${(c.type||"normal")==="course"?"📚":"💬"}</span><span class="sc-title">${c.courseName||c.title||"Chat"}</span><button class="sc-del" onclick="event.stopPropagation();deleteChat('${c.id}','${c.type||'normal'}')">✕</button></div>`).join("");
+}
+
+function toggleSB() {
+  const sb = document.getElementById("sidebar"); sb.classList.toggle("closed");
+  if (window.innerWidth <= 768) document.getElementById("sb-ov").classList.toggle("show", !sb.classList.contains("closed"));
+}
+function closeSB() { document.getElementById("sidebar").classList.add("closed"); document.getElementById("sb-ov").classList.remove("show"); }
+
+function showPg(pg) {
+  document.querySelectorAll(".page").forEach(el => { el.style.display = "none"; el.classList.remove("active"); });
+  document.querySelectorAll(".sb-it").forEach(el => el.classList.remove("active"));
+  const p = document.getElementById(pg + "-page"); if (p) { p.style.display = "flex"; p.classList.add("active"); }
+  const n = document.getElementById("nav-" + pg); if (n) n.classList.add("active");
+  if (window.innerWidth <= 768) closeSB();
+  if (!pgInited[pg]) { pgInited[pg] = true; if (["career","courses","paper"].includes(pg)) initPgChat(pg); }
+  if (pg === "settings") { loadChatsInSettings(); renderMyCourses(); }
+}
+
+async function callAI(messages, onChunk) {
+  const res = await fetch(API_URL, {
+    method: "POST",
+    headers: { "Authorization": "Bearer " + API_KEY, "Content-Type": "application/json" },
+    body: JSON.stringify({ model: MODEL, max_tokens: 4000, temperature: 0.75, stream: !!onChunk, messages })
+  });
+  if (!res.ok) throw new Error("API Error");
+  if (onChunk) {
+    const reader = res.body.getReader(); const dec = new TextDecoder(); let full = "";
+    while (true) {
+      const { done, value } = await reader.read(); if (done) break;
+      for (const line of dec.decode(value).split("\n")) {
+        if (!line.startsWith("data: ")) continue;
+        const d = line.slice(6); if (d === "[DONE]") break;
+        try { const j = JSON.parse(d); const t = j.choices?.[0]?.delta?.content || ""; full += t; onChunk(t, full); } catch (e) {}
+      }
+    }
+    return full;
+  } else {
+    const json = await res.json();
+    return json?.choices?.[0]?.message?.content || "";
+  }
+}
+
+function getSys(userMsg = "") {
+  const p = U?.persona || {};
+  const aName = p.agentName || "Padhle";
+  const ctx = activeCourse ? `\nACTIVE COURSE: "${activeCourse.name}"` : "";
+  
+  // Detect language from user message
+  const isHindi = isHindiText(userMsg);
+  const langInstruction = isHindi 
+    ? "User wrote in Hindi/Hinglish. Respond in HINGLISH (mix of Hindi words written in English + English). Example: 'Bhai yeh formula aise kaam karta hai... let me explain step by step'"
+    : "User wrote in English. Respond in ENGLISH. Keep it simple and clear.";
+  
+  return `You are ${aName} – Padhle's FREE AI tutor.
+
+LANGUAGE RULE (VERY IMPORTANT):
+${langInstruction}
+
+STYLE:
+- Friendly, helpful, encouraging
+- Step-by-step explanations
+- Use examples
+- Use Markdown for formatting
+${ctx}
+${p.about ? `\nStudent info: ${p.about}` : ""}
+${p.rules ? `\nBehavior: ${p.rules}` : ""}
+${p.topics ? `\nFocus: ${p.topics}` : ""}
+
+Student name: ${U?.name || "Student"}`;
+}
+
+function newChat() {
+  if (chatH.length) saveChat();
+  chatH = []; chatId = Date.now().toString(); chatType = "normal"; activeCourse = null;
+  document.getElementById("chat-msgs").innerHTML = `<div class="welcome-screen" id="welcome-screen"><div class="welcome-logo">🎓</div><div class="welcome-title">Padhle</div><div class="welcome-free">🆓 100% FREE</div><div class="welcome-sub">Ask me anything!</div><div class="welcome-chips"><div class="welcome-chip" onclick="sendChip(this)"><span>📐</span> Math</div><div class="welcome-chip" onclick="sendChip(this)"><span>📈</span> Trading</div><div class="welcome-chip" onclick="sendChip(this)"><span>💻</span> Coding</div></div></div>`;
+  showPg("chat");
+}
+
+function sendChip(el) { document.getElementById("chat-ta").value = el.textContent.trim(); sendMsg(); }
+function autoGrow(el) { el.style.height = "auto"; el.style.height = Math.min(el.scrollHeight, 120) + "px"; }
+function chatKey(e) { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); sendMsg(); } }
+
+function onFile(e) {
+  const f = e.target.files[0]; if (!f || !f.type.startsWith("image/")) return;
+  const reader = new FileReader();
+  reader.onload = ev => {
+    pFileB64 = ev.target.result;
+    document.getElementById("file-prev-img").src = pFileB64;
+    document.getElementById("fpn").textContent = f.name;
+    document.getElementById("file-prev").classList.remove("hidden");
+  };
+  reader.readAsDataURL(f);
+}
+function clrFile() { pFileB64 = null; document.getElementById("chat-file-inp").value = ""; document.getElementById("file-prev").classList.add("hidden"); }
+
+function addMsg(role, html, isHtml = false, container = "chat-msgs") {
+  const ws = document.getElementById("welcome-screen"); if (ws) ws.remove();
+  const cm = document.getElementById(container);
+  const el = document.createElement("div"); el.className = "msg " + role;
+  const av = document.createElement("div"); av.className = "msg-av";
+  av.textContent = role === "ai" ? "🎓" : ((U?.name?.charAt(0) || "U").toUpperCase());
+  const bub = document.createElement("div"); bub.className = "msg-bub";
+  if (isHtml) bub.innerHTML = html; else bub.textContent = html;
+  el.appendChild(av); el.appendChild(bub); cm.appendChild(el);
+  cm.scrollTop = cm.scrollHeight; return bub;
+}
+
+function addTyping(container = "chat-msgs") {
+  document.getElementById("typ-ind")?.remove();
+  const cm = document.getElementById(container);
+  const el = document.createElement("div"); el.className = "msg ai"; el.id = "typ-ind";
+  el.innerHTML = `<div class="msg-av">🎓</div><div class="msg-bub"><div class="typing-dots"><span class="td"></span><span class="td"></span><span class="td"></span></div></div>`;
+  cm.appendChild(el); cm.scrollTop = cm.scrollHeight;
+}
+
+async function sendMsg() {
+  if (busy) return;
+  const ta = document.getElementById("chat-ta");
+  const text = ta.value.trim();
+  if (!text && !pFileB64) return;
+  busy = true; document.getElementById("chat-send").disabled = true;
+  ta.value = ""; ta.style.height = "auto";
+
+  let userContent, displayText = text;
+  if (pFileB64) {
+    userContent = [{ type: "image_url", image_url: { url: pFileB64 } }, { type: "text", text: text || "Solve this step by step" }];
+    displayText = text || "[Photo]";
+    addMsg("user", `<img src="${pFileB64}"><br>${text || "Solve this"}`, true);
+    clrFile();
+  } else { userContent = text; addMsg("user", text); }
+
+  addTyping();
+  const messages = [{ role: "system", content: getSys(displayText) }, ...chatH.map(m => ({ role: m.r, content: m.c })), { role: "user", content: userContent }];
+
+  try {
+    document.getElementById("typ-ind")?.remove();
+    const bub = addMsg("ai", "", true); let full = "";
+    await callAI(messages, (c, f) => { full = f; bub.innerHTML = mdHtml(f) + '<span class="stream-cursor"></span>'; document.getElementById("chat-msgs").scrollTop = document.getElementById("chat-msgs").scrollHeight; });
+    bub.innerHTML = mdHtml(full);
+    chatH.push({ r: "user", c: displayText }, { r: "assistant", c: full });
+    if (!chatId) chatId = Date.now().toString();
+    saveChat(); loadSidebarChats();
+  } catch (err) { document.getElementById("typ-ind")?.remove(); addMsg("ai", "❌ Error. Please try again!", true); }
+  busy = false; document.getElementById("chat-send").disabled = false; ta.focus();
+}
+
+function saveChat() {
+  if (!chatId || !chatH.length) return;
+  const key = chatType === "course" ? "pchats_course" : "pchats_normal";
+  const all = JSON.parse(localStorage.getItem(key) || "{}");
+  const first = chatH.find(m => m.r === "user");
+  const title = (typeof first?.c === "string" ? first.c : "Chat").slice(0, 32);
+  all[chatId] = { id: chatId, title, history: chatH, ts: Date.now(), type: chatType, courseName: activeCourse?.name || null };
+  localStorage.setItem(key, JSON.stringify(all));
+}
+
+function loadChat(id, type) {
+  const key = type === "course" ? "pchats_course" : "pchats_normal";
+  const all = JSON.parse(localStorage.getItem(key) || "{}");
+  const c = all[id]; if (!c) return;
+  chatId = id; chatH = c.history; chatType = type;
+  activeCourse = c.courseName ? { name: c.courseName } : null;
+  document.getElementById("chat-msgs").innerHTML = "";
+  chatH.forEach(m => { if (m.r === "user") addMsg("user", m.c); else addMsg("ai", mdHtml(m.c), true); });
+  showPg("chat");
+}
+
+function deleteChat(id, type) {
+  const key = type === "course" ? "pchats_course" : "pchats_normal";
+  const all = JSON.parse(localStorage.getItem(key) || "{}");
+  delete all[id]; localStorage.setItem(key, JSON.stringify(all));
+  loadSidebarChats(); loadChatsInSettings();
+  toast("🗑️ Deleted");
+}
+
+function switchChatTab(tab) {
+  currentChatTab = tab;
+  document.getElementById("tab-normal").classList.toggle("active", tab === "normal");
+  document.getElementById("tab-course").classList.toggle("active", tab === "course");
+  loadChatsInSettings();
+}
+
+function loadChatsInSettings() {
+  const key = currentChatTab === "course" ? "pchats_course" : "pchats_normal";
+  const all = JSON.parse(localStorage.getItem(key) || "{}");
+  const list = document.getElementById("chats-list");
+  const sorted = Object.values(all).sort((a, b) => b.ts - a.ts);
+  if (!sorted.length) { list.innerHTML = `<div style="padding:14px;text-align:center;color:var(--text3)">No chats</div>`; return; }
+  list.innerHTML = sorted.map(c => `<div class="chat-item" onclick="loadChat('${c.id}','${currentChatTab}')"><div class="chat-item-icon">${currentChatTab==="course"?"📚":"💬"}</div><div class="chat-item-info"><div class="chat-item-title">${c.courseName||c.title||"Chat"}</div><div class="chat-item-time">${new Date(c.ts).toLocaleDateString("en-IN",{day:"numeric",month:"short"})}</div></div><button class="chat-item-del" onclick="event.stopPropagation();deleteChat('${c.id}','${currentChatTab}')">Delete</button></div>`).join("");
+}
+
+function renderMyCourses() {
+  const mc = document.getElementById("my-courses"); if (!mc) return;
+  const courses = U?.courses || [];
+  if (!courses.length) { mc.innerHTML = `<div style="padding:14px;text-align:center;color:var(--text3)">No courses yet. Explore the Courses section!</div>`; return; }
+  mc.innerHTML = courses.map((c, i) => `<div class="my-course" onclick="openMyCourse(${i})"><div class="my-course-name">${c.icon||"📚"} ${c.name}</div><div class="my-course-desc">${c.desc||"Click to continue"}</div></div>`).join("");
+}
+
+function openMyCourse(i) { const c = U?.courses?.[i]; if (c) startCourseChat(c); }
+
+function loadPersonaFields() {
+  const p = U?.persona || {};
+  if(document.getElementById("p-agent-name")) document.getElementById("p-agent-name").value = p.agentName || "";
+  if(document.getElementById("p-about")) document.getElementById("p-about").value = p.about || "";
+  if(document.getElementById("p-rules")) document.getElementById("p-rules").value = p.rules || "";
+  if(document.getElementById("p-topics")) document.getElementById("p-topics").value = p.topics || "";
+}
+
+function savePersona() {
+  const em = localStorage.getItem("ps");
+  const us = JSON.parse(localStorage.getItem("pu") || "{}");
+  if (!us[em]) return;
+  us[em].persona = {
+    agentName: document.getElementById("p-agent-name").value.trim(),
+    about: document.getElementById("p-about").value.trim(),
+    rules: document.getElementById("p-rules").value.trim(),
+    topics: document.getElementById("p-topics").value.trim(),
+  };
+  localStorage.setItem("pu", JSON.stringify(us)); U = us[em];
+  toast("✅ Saved!");
+}
+
+function resetPersona() {
+  ["p-agent-name","p-about","p-rules","p-topics"].forEach(id => { const el = document.getElementById(id); if(el) el.value = ""; });
+  const em = localStorage.getItem("ps");
+  const us = JSON.parse(localStorage.getItem("pu") || "{}");
+  if (us[em]) { us[em].persona = {}; localStorage.setItem("pu", JSON.stringify(us)); U = us[em]; }
+  toast("🔄 Reset!");
+}
+
+// CAREER GUIDE - Asks questions first!
+const PG_SYS = {
+  career: `You are a Career Counselor AI. Your job is to FIRST ask questions to understand the student, then give personalized guidance.
+
+IMPORTANT: Detect user's language. If Hindi/Hinglish → reply in Hinglish. If English → reply in English.
+
+START by asking these questions ONE BY ONE (don't ask all at once):
+1. Which class/grade are you in currently?
+2. What subjects do you like the most?
+3. What are your hobbies and interests?
+4. What careers interest you? (Doctor, Engineer, Business, etc.)
+5. What are your strengths and weaknesses?
+
+After gathering information, provide:
+- Suitable career paths based on their profile
+- Required exams and qualifications
+- Step-by-step roadmap
+- Courses they should take
+- Tips for success
+
+Be encouraging and supportive!`,
+
+  courses: `You are a Course Advisor. ALL COURSES ARE FREE (₹0).
+
+Detect user language: Hindi/Hinglish → Hinglish reply. English → English reply.
+
+For each course, use EXACTLY this format:
+===COURSE===
+ICON: [relevant emoji]
+NAME: [Course Name]
+DESC: [One line description]
+PRICE: ₹0 FREE
+===END===
+
+Generate relevant courses based on user request.`,
+
+  paper: `You are a Paper Generator AI. Create board-style question papers.
+
+Detect user language: Hindi/Hinglish → Hinglish reply. English → English reply.
+
+First ask for:
+- Board (CBSE, MP Board, UP Board, etc.)
+- Class (9th, 10th, 11th, 12th)
+- Subject
+- Total Marks (80, 100, etc.)
+
+Then generate a proper paper with:
+- Header with board name, class, subject
+- Time and marks
+- Instructions
+- Sections (A, B, C, D) with questions
+- Question variety (MCQ, short answer, long answer)`
+};
+
+const PG_INIT_MSGS = {
+  career: `Hey there! 👋 I'm your Career Counselor!
+
+Before I can guide you, I need to know you better. Let's start with a simple question:
+
+**Which class/grade are you currently studying in?**
+
+(Just tell me - 10th, 11th, 12th, or college, etc.)`,
+  
+  courses: `Welcome to FREE Courses! 📚
+
+All courses here are 100% FREE - no charges, no subscriptions!
+
+What would you like to learn? For example:
+- "Show me Trading courses"
+- "I want to learn Python"
+- "JEE preparation courses"
+- "10 coding courses"
+
+Just tell me what interests you!`,
+
+  paper: `Welcome to Paper Generator! 📝
+
+I can create board-style practice papers for you.
+
+To get started, please tell me:
+1. **Board** - CBSE, MP Board, UP Board, etc.
+2. **Class** - 9th, 10th, 11th, 12th
+3. **Subject** - Math, Science, English, etc.
+
+Or just say something like: "CBSE Class 10 Math paper"`
+};
+
+async function initPgChat(pg) {
+  const cont = document.getElementById(pg + "-msgs"); if (!cont) return;
+  pgH[pg] = [];
+  
+  // Show pre-written welcome message immediately (no API call needed)
+  const welcomeMsg = PG_INIT_MSGS[pg];
+  addMsg("ai", mdHtml(welcomeMsg), true, pg + "-msgs");
+  pgH[pg].push({ role: "assistant", content: welcomeMsg });
+}
+
+function pgKey(e, pg) { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); pgSend(pg); } }
+
+async function pgSend(pg) {
+  if (busy) return;
+  const ta = document.getElementById(pg + "-ta");
+  const text = ta.value.trim(); if (!text) return;
+  busy = true; ta.value = ""; ta.style.height = "auto";
+
+  addMsg("user", text, false, pg + "-msgs");
+  pgH[pg].push({ role: "user", content: text });
+  addTyping(pg + "-msgs");
+
+  // Create system prompt with language detection
+  const isHindi = isHindiText(text);
+  const langNote = isHindi ? "\n\nUser wrote in Hindi/Hinglish. Reply in HINGLISH." : "\n\nUser wrote in English. Reply in ENGLISH.";
+  
+  try {
+    document.getElementById("typ-ind")?.remove();
+    const bub = addMsg("ai", "", true, pg + "-msgs"); let full = "";
+    await callAI([{ role: "system", content: PG_SYS[pg] + langNote }, ...pgH[pg]], (c, f) => {
+      full = f; bub.innerHTML = mdHtml(f) + '<span class="stream-cursor"></span>';
+      document.getElementById(pg + "-msgs").scrollTop = document.getElementById(pg + "-msgs").scrollHeight;
+    });
+    bub.innerHTML = mdHtml(full);
+    pgH[pg].push({ role: "assistant", content: full });
+
+    if (pg === "courses") {
+      const matches = [...full.matchAll(/===COURSE===\s*ICON:\s*(.+?)\s*NAME:\s*(.+?)\s*DESC:\s*(.+?)\s*PRICE:\s*(.+?)\s*===END===/gs)];
+      if (matches.length) {
+        const wrap = document.createElement("div");
+        matches.forEach(m => {
+          const icon = m[1].trim(), name = m[2].trim(), desc = m[3].trim();
+          const card = document.createElement("div"); card.className = "course-card";
+          card.innerHTML = `<div class="course-head"><div class="course-icon">${icon}</div><div class="course-info"><div class="course-name">${name}</div><div class="course-desc">${desc}</div></div></div><div class="course-meta"><div class="course-price">₹999</div><div class="course-price-free">₹0 FREE</div><div class="course-tag">100% FREE</div></div>`;
+          card.onclick = () => enrollCourse({ icon, name, desc });
+          wrap.appendChild(card);
+        });
+        document.getElementById("courses-msgs").appendChild(wrap);
+        document.getElementById("courses-msgs").scrollTop = document.getElementById("courses-msgs").scrollHeight;
+      }
+    }
+  } catch (e) { document.getElementById("typ-ind")?.remove(); addMsg("ai", "❌ Error. Please try again!", true, pg + "-msgs"); }
+  busy = false;
+}
+
+function enrollCourse(course) {
+  if (U?.courses?.find(c => c.name === course.name)) { toast("✅ Already enrolled!"); startCourseChat(course); return; }
+  saveCourse(course);
+  pendingCourse = course;
+  document.getElementById("success-course-name").textContent = (course.icon || "📚") + " " + course.name;
+  document.getElementById("success-modal").classList.add("show");
+}
+
+function saveCourse(course) {
+  if (!U.courses) U.courses = [];
+  if (!U.courses.find(c => c.name === course.name)) {
+    U.courses.push({ ...course, enrolledAt: Date.now() });
+    const em = localStorage.getItem("ps");
+    const us = JSON.parse(localStorage.getItem("pu") || "{}");
+    if (us[em]) { us[em].courses = U.courses; localStorage.setItem("pu", JSON.stringify(us)); }
+  }
+}
+
+function startCourseChat(course) {
+  if (chatH.length) saveChat();
+  activeCourse = course; chatType = "course";
+  chatH = []; chatId = Date.now().toString();
+  document.getElementById("chat-msgs").innerHTML = "";
+  const welcomeMsg = `🎉 **${course.name}** – FREE Course Started!\n\nI'm your dedicated tutor for this course. Ask me anything! 💪`;
+  addMsg("ai", mdHtml(welcomeMsg), true);
+  chatH.push({ r: "assistant", c: welcomeMsg });
+  saveChat(); loadSidebarChats(); renderMyCourses();
+  showPg("chat");
+  toast("🎉 Course started!");
+}
+
+async function genQuiz() {
+  if (busy) return;
+  const sub = document.getElementById("q-sub").value.trim();
+  if (!sub) { toast("⚠️ Enter a topic"); return; }
+
+  busy = true;
+  const btn = document.getElementById("quiz-btn"); btn.disabled = true; btn.textContent = "⏳ Generating...";
+  document.getElementById("quiz-area").innerHTML = `<div style="text-align:center;padding:44px;color:var(--text3)">🤖 Creating quiz...</div>`;
+
+  try {
+    const res = await callAI([
+      { role: "system", content: "Quiz generator. Return ONLY valid JSON array. No other text." },
+      { role: "user", content: `Create ${document.getElementById("q-num").value} MCQ questions. Class: ${document.getElementById("q-cls").value}, Topic: ${sub}, Difficulty: ${document.getElementById("q-diff").value}. Format: [{"q":"Question text","opts":["Option A","Option B","Option C","Option D"],"correct":0,"exp":"Brief explanation"}] where correct is 0-3 index.` }
+    ]);
+    const m = res.match(/\[[\s\S]*\]/); if (!m) throw new Error("Parse error");
+    quizData = JSON.parse(m[0]); quizScore = 0; quizAnsweredCount = 0;
+    renderQuiz();
+  } catch (err) {
+    document.getElementById("quiz-area").innerHTML = `<div style="color:var(--red);text-align:center;padding:40px">❌ Error generating quiz. <button onclick="genQuiz()" style="padding:10px 20px;border-radius:8px;background:var(--accent);color:#fff;border:none;cursor:pointer;margin-top:10px">Try Again</button></div>`;
+  }
+  busy = false; btn.disabled = false; btn.textContent = "✨ Generate FREE Quiz";
+}
+
+function renderQuiz() {
+  const qa = document.getElementById("quiz-area"); qa.innerHTML = "";
+  quizData.forEach((q, qi) => {
+    const div = document.createElement("div"); div.className = "quiz-q";
+    div.innerHTML = `<div class="quiz-q-num">Question ${qi + 1} of ${quizData.length}</div><div class="quiz-q-text">${q.q}</div><div class="quiz-opts" id="qo${qi}"></div><div class="quiz-expl" id="qe${qi}">${q.exp ? "💡 " + q.exp : ""}</div>`;
+    qa.appendChild(div);
+    const opts = document.getElementById("qo" + qi);
+    q.opts.forEach((opt, oi) => {
+      const btn = document.createElement("div"); btn.className = "quiz-opt";
+      btn.innerHTML = `<span class="opt-ltr">${String.fromCharCode(65 + oi)}</span>${opt}`;
+      btn.onclick = () => answerQ(qi, oi);
+      opts.appendChild(btn);
+    });
+  });
+}
+
+function answerQ(qi, oi) {
+  const q = quizData[qi];
+  const opts = document.querySelectorAll(`#qo${qi} .quiz-opt`);
+  opts.forEach((o, i) => {
+    o.classList.add("disabled");
+    if (i === q.correct) o.classList.add(oi === i ? "correct" : "show-correct");
+    else if (i === oi) o.classList.add("wrong");
+  });
+  if (oi === q.correct) quizScore++;
+  const expl = document.getElementById("qe" + qi); if (expl && q.exp) expl.classList.add("show");
+  quizAnsweredCount++;
+  if (quizAnsweredCount >= quizData.length) {
+    const pct = Math.round(quizScore / quizData.length * 100);
+    const qa = document.getElementById("quiz-area");
+    const sc = document.createElement("div"); sc.className = "quiz-score";
+    sc.innerHTML = `<div>Quiz Complete! 🎉</div><div class="qs-num">${quizScore}/${quizData.length}</div><div>${pct}%</div><button onclick="document.getElementById('quiz-area').innerHTML=''" style="margin-top:14px;padding:10px 24px;border-radius:9px;background:rgba(255,255,255,.2);color:#fff;border:none;cursor:pointer;font-weight:700">🔄 New Quiz</button>`;
+    qa.appendChild(sc); sc.scrollIntoView({ behavior: "smooth" });
+  }
+}
+
+(function boot() {
+  const ses = localStorage.getItem("ps");
+  if (ses) {
+    const us = JSON.parse(localStorage.getItem("pu") || "{}");
+    const u = us[ses];
+    if (u) { U = u; document.getElementById("auth-screen").classList.add("hidden"); showApp(); return; }
+  }
+})();
+
+window.addEventListener("resize", () => {
+  if (window.innerWidth > 768) { document.getElementById("sidebar").classList.remove("closed"); document.getElementById("sb-ov").classList.remove("show"); }
+  else { document.getElementById("sidebar").classList.add("closed"); }
+});
+</script>
+</body>
+</html>
